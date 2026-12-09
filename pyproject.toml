@@ -1,0 +1,48 @@
+[project]
+name = "rag-x"
+version = "0.1.0"
+description = "Advanced Multi-Document AI Knowledge Assistant"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "beautifulsoup4>=4.15.0",
+    "fastapi>=0.141.1",
+    "fastembed>=0.8.0",
+    "google-genai>=2.22.0",
+    "langchain-text-splitters>=1.1.2",
+    "langgraph>=1.2.11",
+    "pg8000>=1.31.5",
+    "psycopg[binary]>=3.3.5",
+    "pydantic-settings>=2.15.0",
+    "pymupdf>=1.28.2",
+    "python-docx>=1.2.0",
+    "python-multipart>=0.0.32",
+    "qdrant-client>=1.19.0",
+    "requests>=2.34.2",
+    "sentence-transformers>=6.0.1",
+    "sqlalchemy>=2.0.52",
+    "streamlit>=1.63.0",
+    "torch>=2.14.1",
+    "uvicorn[standard]>=0.52.4",
+]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torchvision = { index = "pytorch-cpu", marker = "sys_platform == 'linux'" }
+torchaudio = { index = "pytorch-cpu", marker = "sys_platform == 'linux'" }
+torch = { index = "pytorch-cpu", marker = "sys_platform == 'linux'" }
+
+[dependency-groups]
+dev = [
+    "pytest>=9.1.1",
+]
+
+[tool.uv]
+environments = [
+    "sys_platform == 'linux'",
+    "sys_platform == 'win32'",
+]
